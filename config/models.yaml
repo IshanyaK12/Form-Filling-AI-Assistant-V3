@@ -1,0 +1,106 @@
+ocr:
+  reader:
+    languages:
+      - en
+      - hi
+      - ta
+      - te
+      - ml
+      - kn
+    gpu: false  # Set to true if CUDA-enabled GPU is available
+    model_storage_directory: ./models/easyocr
+    
+  # Tesseract OCR (fallback)
+  tesseract:
+    enabled: true
+    path: /usr/bin/tesseract  # Update based on system installation
+    languages:
+      - eng
+      - hin
+      - tam
+      - tel
+      - mal
+      - kan
+
+nlp:
+  spacy:
+    # Primary English NLP model
+    en_model: en_core_web_sm
+    
+    # Hindi NLP model (if available)
+    hi_model: hi_core_web_sm  # Note: May need custom training
+    
+  transformers:
+    # Language detection model
+    language_detector:
+      model: papluca/xlm-roberta-base-language-detection
+      device: cpu  # Use 'cuda:0' for GPU
+    
+    ner:
+      # Multilingual Named Entity Recognition
+      model: xlm-roberta-large  # Can use multilingual-e5-large for better accuracy
+      device: cpu
+      
+    classification:
+      model: distilbert-base-uncased-finetuned-sst-2-english
+      device: cpu
+
+embeddings:
+  model_type: sentence-transformers
+  model_name: sentence-transformers/paraphrase-MiniLM-L6-v2
+  dimension: 384
+  normalize: true
+  gpu: false
+
+model_download:
+  auto_download: true
+  
+  cache_dir: ./models/huggingface_cache
+  
+  timeout: 3600
+
+  retries: 3
+
+performance:
+  batch_size: 8
+
+  max_text_length: 512
+
+  num_workers: 2
+  
+  memory_limit: 4
+
+logging:
+  model_loading: true
+  inference_details: false
+  error_on_missing_models: true
+
+indian_languages:
+  supported:
+    hi:  
+      name: Hindi
+      rtl: false
+    ta:  
+      name: Tamil
+      rtl: true
+    te:  
+      name: Telugu
+      rtl: true
+    ml:  
+      name: Malayalam
+      rtl: true
+    kn:  
+      name: Kannada
+      rtl: true
+    ur: 
+      name: Urdu
+      rtl: true
+    gu:  
+      name: Gujarati
+      rtl: false
+    bn: 
+      name: Bengali
+      rtl: false
+    pa: 
+      name: Punjabi
+      rtl: false
